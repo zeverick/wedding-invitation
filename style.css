@@ -1,0 +1,102 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#0b1030;color:#f4f1ea;
+  font-family:'Noto Sans KR',system-ui,sans-serif;font-weight:300;line-height:1.8;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* 고정 밤하늘 (iOS에서 불안정한 background-attachment: fixed 대신 고정 레이어) */
+.sky{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:#070b26 url('images/night-sky.jpg') center / cover no-repeat;
+}
+.star{position:absolute;border-radius:50%;background:#fff;opacity:.8}
+.star.twinkle{animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.star.twinkle{animation:none}}
+
+.page{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+
+/* 흰 테두리 없는 블러 상자 */
+.glass{
+  background:rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border:none;border-radius:8px;
+  padding:38px 22px;margin-bottom:18px;text-align:center;
+  box-shadow:0 6px 28px rgba(0,0,0,.22);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass{background:rgba(255,255,255,.32)}
+}
+
+/* 표지 */
+.hero{
+  position:relative;border-radius:8px;overflow:hidden;margin-bottom:18px;
+  height:min(100svh - 40px,760px);min-height:520px;
+}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero-box{position:absolute;left:16px;right:16px;bottom:16px;margin:0;padding:20px 16px}
+.eyebrow{font-size:10px;letter-spacing:.3em;opacity:.9}
+.names{font-family:'Noto Serif KR',Georgia,serif;font-weight:400;font-size:26px;letter-spacing:.08em;margin:6px 0 8px}
+.names span{font-weight:300;opacity:.85;margin:0 .15em}
+.meta{font-size:13px;letter-spacing:.06em;opacity:.95}
+
+.section-title{font-family:'Noto Serif KR',Georgia,serif;font-weight:400;font-size:18px;letter-spacing:.32em;margin-bottom:26px;opacity:.9}
+.body-text{font-family:'Noto Serif KR',Georgia,serif;font-size:15px;line-height:2;word-break:keep-all}
+#greeting .body-text{line-height:53px}
+.body-text.small{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.9;opacity:.95;margin-top:14px}
+
+/* 달력 */
+.cal-title{font-family:'Noto Serif KR',Georgia,serif;font-size:23px;margin-bottom:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;font-size:17px}
+.cal-grid .dow{font-size:14px;opacity:.8;padding-bottom:6px}
+.cal-grid .day{height:42px;display:flex;align-items:center;justify-content:center}
+.cal-grid .sun{color:#ffb4b4}
+.cal-grid .wedding-day{background:#fff;color:#1a2150;border-radius:50%;width:42px;margin:0 auto;font-weight:600}
+
+/* 갤러리 */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.thumb{border:0;padding:0;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;aspect-ratio:3/4}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.thumb:active img{transform:scale(1.04)}
+
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pan-y}
+.lb-close,.lb-nav{position:absolute;background:none;border:0;color:#fff;font-size:40px;line-height:1;padding:14px;z-index:1}
+.lb-close{top:6px;right:10px}
+.lb-nav{top:50%;transform:translateY(-50%);font-size:54px;opacity:.8}
+.lb-prev{left:2px}.lb-next{right:2px}
+body.lb-open{overflow:hidden}
+
+/* 오시는 길 */
+.naver-map{height:220px;border-radius:4px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:18px;overflow:hidden}
+.naver-map .map-fallback{color:inherit;text-decoration:underline}
+.families{display:flex;gap:14px;margin-top:32px}
+.families p{flex:1;margin:0;padding:22px 10px;line-height:2;border-radius:6px;background:rgba(255,255,255,.12);font-size:15px;line-height:1.9;text-align:center}
+.families strong{display:block;margin-top:6px;font-size:19px;font-weight:600}
+.place-name{font-family:'Noto Serif KR',Georgia,serif;font-size:21px}
+.map-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:16px;border:0}
+.btn:active{background:rgba(255,255,255,.35)}
+.transport{text-align:left;font-size:16px;line-height:1.75;margin-top:8px}
+.transport dt{font-weight:400;margin-top:10px;opacity:.95}
+.transport dd{opacity:.85;word-break:keep-all}
+
+/* 마음 전하실 곳 */
+.acc{background:rgba(255,255,255,.12);border-radius:6px;margin-top:12px;text-align:left}
+.acc summary{padding:18px 16px;cursor:pointer;font-size:18px;list-style:none;text-align:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc[open] summary{border-bottom:1px solid rgba(255,255,255,.12)}
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px}
+.acc-info{font-size:19px;user-select:all;-webkit-user-select:all}
+.acc-info small{font-size:18px;opacity:1}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+.foot{text-align:center;font-family:'Noto Serif KR',Georgia,serif;font-size:15px;letter-spacing:.2em;opacity:.8;padding:14px 0}

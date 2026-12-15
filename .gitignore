@@ -1,0 +1,18 @@
+﻿# 작업 도구용 폴더
+.superpowers/
+
+# 개인 문서 / 원본 사진 (사이트는 images/ 만 사용)
+my_docs/
+photo/
+
+# OS / 에디터
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+node_modules/
+
+# 사이트에서 쓰지 않는 파일
+compare-sky.html
+images/sky/
+docs/

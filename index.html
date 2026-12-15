@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제의진 &amp; 장민영 결혼합니다</title>
+  <meta name="description" content="2027년 2월 20일 토요일 오후 7시, 상록아트홀 5층 아트홀에서 결혼합니다.">
+
+  <!-- 링크 공유(카카오톡 등) 미리보기. 배포 후 og:image와 og:url을 실제 주소로 바꿔 주세요. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="제의진 &amp; 장민영 결혼합니다">
+  <meta property="og:description" content="2027년 2월 20일 토요일 오후 7시, 상록아트홀 5층 아트홀에서 결혼합니다.">
+  <meta property="og:image" content="images/cover.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 스크롤해도 고정되는 밤하늘 -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <!-- 1. 표지 -->
+    <section class="hero" id="cover">
+      <img class="hero-photo" src="images/cover.jpg" alt="신랑 신부 사진">
+      <div class="glass hero-box">
+        <p class="eyebrow">WE ARE GETTING MARRIED</p>
+        <h1 class="names">제의진 <span>&amp;</span> 장민영</h1>
+        <p class="meta">2027. 02. 20 토요일 오후 7시<br>상록아트홀 5층 아트홀</p>
+      </div>
+    </section>
+
+    <!-- 2. 안내 문구 -->
+    <section class="glass reveal" id="greeting">
+      <h2 class="section-title">INVITATION</h2>
+      <p class="body-text">
+        함께 기도할 때 가장 평온하고,<br>
+        함께 웃을 때 가장 나다워지는 사람을 만났습니다.<br>
+        하나님이 빚어주신 각자의 모양대로<br>
+        서로를 아끼며, 닮아가며, 사랑하겠습니다.<br>
+        추운 겨울의 끝에서 피어나는 저희의 봄날에<br>
+        귀한 걸음 하시어 함께 축하해 주시면 감사하겠습니다.
+      </p>
+      <div class="families">
+        <p>故제영주, 최애숙의 장남<br><strong>제의진</strong></p>
+        <p>장기성, 장윤정의 장녀<br><strong>장민영</strong></p>
+      </div>
+    </section>
+
+    <!-- 3. 달력 (날짜는 data-* 속성에서 읽습니다) -->
+    <section class="glass reveal" id="calendar" data-year="2027" data-month="2" data-day="20">
+      <h2 class="section-title">CALENDAR</h2>
+      <p class="cal-title" id="cal-title"></p>
+      <div class="cal-grid" id="cal-grid" role="table" aria-label="결혼식 날짜 달력"></div>
+      <p class="body-text small">2027년 2월 20일 토요일 오후 7시</p>
+    </section>
+
+    <!-- 4. 갤러리 -->
+    <section class="glass reveal" id="gallery">
+      <h2 class="section-title">GALLERY</h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <button type="button" class="thumb" data-index="0"><img src="images/gallery-1.jpg" alt="웨딩 사진 1" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="1"><img src="images/gallery-2.jpg" alt="웨딩 사진 2" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="2"><img src="images/gallery-3.jpg" alt="웨딩 사진 3" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="3"><img src="images/gallery-4.jpg" alt="웨딩 사진 4" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="4"><img src="images/gallery-5.jpg" alt="웨딩 사진 5" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="5"><img src="images/gallery-6.jpg" alt="웨딩 사진 6" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="6"><img src="images/gallery-7.jpg" alt="웨딩 사진 7" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="7"><img src="images/gallery-8.jpg" alt="웨딩 사진 8" loading="lazy"></button>
+        <button type="button" class="thumb" data-index="8"><img src="images/gallery-9.jpg" alt="웨딩 사진 9" loading="lazy"></button>
+      </div>
+    </section>
+
+    <!-- 5. 오시는 길 (data-place로 길찾기 링크를 만듭니다) -->
+    <section class="glass reveal" id="location" data-place="서울상록회관" data-naver="https://naver.me/xrSQIbea"
+             data-lat="37.5037" data-lng="127.0487" data-naver-key="">
+      <h2 class="section-title">LOCATION</h2>
+      <!-- 네이버 지도: data-naver-key 에 네이버 클라우드 Maps 의 Client ID(ncpKeyId)를 넣으면 표시됩니다 -->
+      <div id="naver-map" class="naver-map"><a class="map-fallback" href="https://naver.me/xrSQIbea" target="_blank" rel="noopener">네이버 지도에서 위치 보기</a></div>
+      <p class="place-name">상록아트홀 5층 아트홀</p>
+      <p class="body-text small">서울 강남구 언주로 508 (서울상록회관)<br>전화 <a href="tel:0225645757">(02) 564-5757</a></p>
+      <div class="map-buttons">
+        <a class="btn" id="link-naver" target="_blank" rel="noopener">네이버지도</a>
+        <a class="btn" id="link-kakao" target="_blank" rel="noopener">카카오맵</a>
+        <a class="btn" id="link-tmap">티맵</a>
+      </div>
+      <dl class="transport">
+        <dt>지하철</dt><dd>2호선, 수인분당선 선릉역 5번 출구에서 도보 10분 이내</dd>
+        <dd>셔틀버스: 선릉역 5번 출구 앞에서 수시 운행</dd>
+        <dt>자가용</dt><dd>'서울 강남구 언주로 508' 또는 '서울상록회관'으로 검색</dd>
+        <dt>주차</dt><dd>동시 950대 주차 가능 · 90분 무료</dd>
+      </dl>
+    </section>
+
+    <!-- 6. 마음 전하실 곳 -->
+    <section class="glass reveal" id="account">
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <details class="acc">
+        <summary>신랑측</summary>
+        <div class="acc-row">
+          <span class="acc-info">새마을 9002-2274-5257-2<br><small>예금주 제의진</small></span>
+          <button type="button" class="btn copy" data-account="9002-2274-5257-2">복사</button>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>신부측</summary>
+        <div class="acc-row">
+          <span class="acc-info">TBD</span>
+        </div>
+      </details>
+    </section>
+
+    <footer class="foot">신랑 &amp; 신부</footer>
+  </main>
+
+  <!-- 갤러리 확대 보기 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lb-close" id="lb-close" aria-label="닫기">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="이전 사진">&#8249;</button>
+    <img id="lb-img" alt="">
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="다음 사진">&#8250;</button>
+  </div>
+
+  <script src="lib.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
