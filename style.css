@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .section-title{font-family:'Noto Serif KR',Georgia,serif;font-weight:400;font-size:18px;letter-spacing:.32em;margin-bottom:26px;opacity:.9}
 .body-text{font-family:'Noto Serif KR',Georgia,serif;font-size:15px;line-height:2;word-break:keep-all}
-#greeting .body-text{line-height:53px}
+#greeting .body-text{line-height:40px}
 .body-text.small{font-family:'Noto Sans KR',sans-serif;font-size:16px;line-height:1.9;opacity:.95;margin-top:14px}
 
 /* 달력 */
@@ -75,25 +75,34 @@ body.lb-open{overflow:hidden}
 /* 오시는 길 */
 .naver-map{height:220px;border-radius:4px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:18px;overflow:hidden}
 .naver-map .map-fallback{color:inherit;text-decoration:underline}
-.families{display:flex;gap:14px;margin-top:32px}
-.families p{flex:1;margin:0;padding:22px 10px;line-height:2;border-radius:6px;background:rgba(255,255,255,.12);font-size:15px;line-height:1.9;text-align:center}
-.families strong{display:block;margin-top:6px;font-size:19px;font-weight:600}
+.families{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.families p{flex:1;margin:0;padding:22px 10px;line-height:2;border-radius:6px;background:rgba(255,255,255,.12);font-size:16px;line-height:1.9;text-align:center;white-space:nowrap}
+.families p{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;column-gap:0;text-align:center}
+.families .parent{text-align:center}
+.families strong{text-align:center;font-size:19px;font-weight:600;white-space:nowrap}
 .place-name{font-family:'Noto Serif KR',Georgia,serif;font-size:21px}
-.map-buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.map-buttons{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;margin:20px 0}
+.map-buttons .btn{padding:10px 12px;font-size:14px;white-space:nowrap}
 .btn{display:inline-block;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.2);color:#fff;text-decoration:none;font-size:16px;border:0}
 .btn:active{background:rgba(255,255,255,.35)}
-.transport{text-align:left;font-size:16px;line-height:1.75;margin-top:8px}
-.transport dt{font-weight:400;margin-top:10px;opacity:.95}
-.transport dd{opacity:.85;word-break:keep-all}
+.transport{text-align:left;font-size:16px;line-height:1.7;margin-top:8px}
+.transport .tp-group{padding:14px 0}
+.transport .tp-group + .tp-group{border-top:1px solid rgba(255,255,255,.22)}
+.transport dt{font-weight:400;font-size:17px;margin-bottom:4px;opacity:.95}
+.transport dd{margin:0 0 6px;opacity:.85;word-break:keep-all}
+.transport .ln{display:block;white-space:nowrap}
+.transport dd.sub{margin:10px 0 0 4px;padding-left:12px;border-left:2px solid rgba(255,255,255,.3)}
+.transport .sub-label{display:block;opacity:.7;margin-bottom:1px}
 
 /* 마음 전하실 곳 */
 .acc{background:rgba(255,255,255,.12);border-radius:6px;margin-top:12px;text-align:left}
-.acc summary{padding:18px 16px;cursor:pointer;font-size:18px;list-style:none;text-align:center}
+.acc summary{padding:18px 16px;cursor:pointer;font-size:16px;list-style:none;text-align:center}
 .acc summary::-webkit-details-marker{display:none}
 .acc[open] summary{border-bottom:1px solid rgba(255,255,255,.12)}
-.acc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 16px}
-.acc-info{font-size:19px;user-select:all;-webkit-user-select:all}
-.acc-info small{font-size:18px;opacity:1}
+.acc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 12px}
+.acc-info{font-size:15px;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.acc-info small{font-size:14px;opacity:1}
+.acc-row .btn{flex-shrink:0;padding:7px 13px;font-size:13px;white-space:nowrap}
 
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
